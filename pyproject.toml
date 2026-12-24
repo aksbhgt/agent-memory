@@ -1,0 +1,28 @@
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-memory"
+version = "0.1.0"
+description = "A local-first persistent memory system for AI agents"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mcp==2.4.1",
+]
+
+[project.scripts]
+agent-memory = "agent_memory.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0",
+]
