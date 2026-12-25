@@ -86,6 +86,33 @@ class RetrievalEvaluationTests(unittest.TestCase):
 
         return memory_id
 
+    def search_with_weights(self, query, weights, limit=5):
+        with search.get_connection() as connection:
+            rows = connection.execute(
+                """
+                SELECT
+                    m.id,
+                    bm25(memories_fts, ?, ?, ?) AS relevance
+                FROM memories_fts
+                JOIN active_memories m
+                    ON m.id = memories_fts.rowid
+                WHERE memories_fts MATCH ?
+                    AND m.project = ?
+                ORDER BY relevance ASC
+                LIMIT ?
+                """,
+                (
+                    weights[0],
+                    weights[1],
+                    weights[2],
+                    query,
+                    "retrieval-evaluation",
+                    limit,
+                ),
+            ).fetchall()
+
+        return [row["id"] for row in rows]
+
     def seed_dataset(self):
 
         # 1. PostgreSQL connection pooling
@@ -282,6 +309,51 @@ class RetrievalEvaluationTests(unittest.TestCase):
         )
 
         self.superseded_ids.add(old_id)
+
+    def test_bm25_weight_experiments(self):
+        configurations = {
+            "baseline_5_1_2": (5.0, 1.0, 2.0),
+            "title_heavy_8_1_2": (8.0, 1.0, 2.0),
+            "balanced_3_2_2": (3.0, 2.0, 2.0),
+            "content_heavy_3_4_2": (3.0, 4.0, 2.0),
+            "tags_heavy_3_1_5": (3.0, 1.0, 5.0),
+        }
+
+        print("\n========== BM25 WEIGHT EXPERIMENTS ==========")
+
+        for name, weights in configurations.items():
+            precision_scores = []
+            recall_scores = []
+            mrr_scores = []
+
+            for query, case in self.cases.items():
+                retrieved_ids = self.search_with_weights(
+                    query, weights, limit=5
+                )
+                relevant_ids = case["relevant_ids"]
+
+                precision_scores.append(
+                    precision_at_k(retrieved_ids, relevant_ids, 5)
+                )
+                recall_scores.append(
+                    recall_at_k(retrieved_ids, relevant_ids, 5)
+                )
+                mrr_scores.append(
+                    mean_reciprocal_rank(retrieved_ids, relevant_ids)
+                )
+
+                self.assertEqual(len(retrieved_ids), 5)
+                self.assertTrue(
+                    self.superseded_ids.isdisjoint(retrieved_ids)
+                )
+
+            print(f"\nConfiguration: {name}")
+            print(f"Weights (title, content, tags): {weights}")
+            print(f"Precision@5: {mean(precision_scores):.3f}")
+            print(f"Recall@5: {mean(recall_scores):.3f}")
+            print(f"MRR: {mean(mrr_scores):.3f}")
+
+            self.assertEqual(mean(recall_scores), 1.0)
 
     def test_metric_calculations(self):
         retrieved = [10, 20, 30, 40, 50]
