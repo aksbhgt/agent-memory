@@ -1,19 +1,35 @@
-\
 from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
 
-from agent_memory import memory, search
+from agent_memory import memory, search, vault
+
+
+def _vault_call(function, **kwargs):
+    try:
+        return function(**kwargs)
+    except ToolError:
+        raise
+    except (ValueError, OSError) as error:
+        raise ToolError(str(error)) from error
 
 
 mcp = MCPServer(
     name="agent-memory",
-    version="0.1.0",
+    version="0.2.0",
     instructions=(
-        "Local persistent memory server for AI agents. "
-        "Save useful facts, decisions, preferences and project context. "
-        "Search memories before answering questions that may need prior context. "
-        "Use get_memory to retrieve a specific record, list_memories to browse "
-        "active records, and supersede_memory to update outdated information "
-        "without deleting historical records."
+        "Unified local-first AI workspace server for shared SQLite memory and "
+        "the local Obsidian Markdown vault. "
+        "Before starting work that may need prior context, search shared memory "
+        "with search_memories and read relevant project notes from Obsidian "
+        "using vault_search, vault_list, vault_read, or vault_get_structure. "
+        "Save durable decisions, preferences, facts, and progress with "
+        "save_memory. Supersede outdated memories with supersede_memory rather "
+        "than silently losing historical context. "
+        "After substantial work, update Obsidian tasks and project documentation "
+        "with vault_update or vault_create. Use vault_create_canvas for valid "
+        "Obsidian graph or flowchart canvases. "
+        "All operations are local. Never store credentials, secrets, tokens, or "
+        "passwords in shared memory or the vault."
     ),
 )
 
@@ -107,6 +123,129 @@ def supersede_memory(
         "new_memory_id": new_memory_id,
         "message": "Memory superseded successfully. Historical record preserved.",
     }
+
+
+@mcp.tool()
+def vault_list(
+    folder: str = "",
+    recursive: bool = False,
+) -> dict:
+    """List folders and Markdown/Canvas documents in the Obsidian vault."""
+    return _vault_call(
+        vault.vault_list,
+        folder=folder,
+        recursive=recursive,
+    )
+
+
+@mcp.tool()
+def vault_read(path: str) -> dict:
+    """Read a Markdown document from the Obsidian vault."""
+    return _vault_call(vault.vault_read, path=path)
+
+
+@mcp.tool()
+def vault_search(
+    query: str,
+    folder: str | None = None,
+    case_sensitive: bool = False,
+    max_results: int = 50,
+) -> list[dict]:
+    """Search Obsidian document names and contents."""
+    return _vault_call(
+        vault.vault_search,
+        query=query,
+        folder=folder,
+        case_sensitive=case_sensitive,
+        max_results=max_results,
+    )
+
+
+@mcp.tool()
+def vault_create(
+    path: str,
+    content: str = "",
+    overwrite: bool = False,
+    is_folder: bool = False,
+) -> dict:
+    """Create a Markdown document or folder in the Obsidian vault."""
+    return _vault_call(
+        vault.vault_create,
+        path=path,
+        content=content,
+        overwrite=overwrite,
+        is_folder=is_folder,
+    )
+
+
+@mcp.tool()
+def vault_update(
+    path: str,
+    content: str,
+    mode: str = "replace",
+    append: bool = False,
+    create_if_missing: bool = False,
+) -> dict:
+    """Update, append to, or prepend to an Obsidian Markdown document."""
+    return _vault_call(
+        vault.vault_update,
+        path=path,
+        content=content,
+        mode=mode,
+        append=append,
+        create_if_missing=create_if_missing,
+    )
+
+
+@mcp.tool()
+def vault_move(
+    source: str,
+    destination: str,
+    overwrite: bool = False,
+) -> dict:
+    """Move or rename an Obsidian document or folder safely."""
+    return _vault_call(
+        vault.vault_move,
+        source=source,
+        destination=destination,
+        overwrite=overwrite,
+    )
+
+
+@mcp.tool()
+def vault_delete(
+    path: str,
+    permanent: bool = False,
+) -> dict:
+    """Delete an Obsidian document or folder, recoverably by default."""
+    return _vault_call(
+        vault.vault_delete,
+        path=path,
+        permanent=permanent,
+    )
+
+
+@mcp.tool()
+def vault_get_structure(depth: int | None = None) -> dict:
+    """Return the Obsidian vault folder and document structure."""
+    return _vault_call(vault.vault_get_structure, depth=depth)
+
+
+@mcp.tool()
+def vault_create_canvas(
+    path: str,
+    nodes: list[dict] | None = None,
+    edges: list[dict] | None = None,
+    overwrite: bool = False,
+) -> dict:
+    """Validate and create a JSON Canvas (.canvas) document."""
+    return _vault_call(
+        vault.vault_create_canvas,
+        path=path,
+        nodes=nodes,
+        edges=edges,
+        overwrite=overwrite,
+    )
 
 
 def main() -> None:

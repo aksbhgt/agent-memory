@@ -16,6 +16,9 @@ memory.db
 memory.db-wal
 memory.db-shm
 
+# Backups
+backups/
+
 # Build artifacts
 build/
 dist/
@@ -24,6 +27,9 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Local agent/project instructions
+AGENTS.md
 
 # Editor and OS files
 .vscode/

@@ -1,183 +1,190 @@
-
 # Architecture
 
 ## 1. Overview
 
-Agent Memory is a local-first persistent memory system for AI agents.
+Agent Memory is a local-first persistent memory and Obsidian workspace server for AI agents. It combines SQLite + FTS5 memory storage, MCP tool exposure, safe local vault operations, experimental retrieval query expansion, verified backup/restore and reproducible performance benchmarks.
 
-It uses Python for application logic, SQLite for persistent storage, FTS5 for full-text retrieval, and the Model Context Protocol (MCP) for communication with compatible AI clients.
-
-The system is designed to preserve memories across application restarts while allowing agents to retrieve relevant information and maintain historical context.
-
-## 2. System Architecture
+## 2. System architecture
 
 ```mermaid
 flowchart TD
-    A["AI Agent / MCP Client"] <-->|"MCP over stdio"| B["MCP Server"]
-    B --> C["Memory Operations"]
-    B --> D["Search Engine"]
-    C --> E["SQLite Database"]
-    D --> F["FTS5 Search Index"]
-    F --> E
-    E --> G["Active Memories View"]
-    E --> H["Supersession History"]
+    A["AI Agents"] --> B["MCP Client"]
+    B --> C["MCP Server<br/>(stdio)"]
+    C --> D["Memory Tools<br/>save/search/get/list/supersede"]
+    C --> E["Vault Tools<br/>list/read/search/create/update/move/delete/structure/canvas"]
+    D --> F["Memory Engine"]
+    F --> G["CRUD"]
+    F --> H["Supersession"]
+    F --> I["Search (FTS5 + BM25)"]
+    F --> J["Query Expansion<br/>(experimental, not wired)"]
+    F --> K["Backup and Recovery<br/>(Python API, not MCP)"]
+    I --> L["SQLite + FTS5"]
+    G --> L
+    H --> L
+    K --> L
+    E --> M["Obsidian Vault<br/>Markdown / Canvas files"]
 ```
 
 ### Components
 
-| Component | Responsibility |
-|---|---|
-| MCP Server | Exposes memory operations to compatible AI clients. |
-| Memory Module | Creates, retrieves, lists and supersedes memories. |
-| Search Module | Performs full-text search and relevance ranking. |
-| Database Module | Manages SQLite connections and integrity checks. |
-| SQLite | Stores persistent memory records and relationships. |
-| FTS5 | Provides indexed full-text search. |
+| Component | File | Responsibility |
+|---|---|---|
+| MCP Server | `src/agent_memory/server.py` | Registers 5 memory tools and 9 vault tools over stdio. |
+| Memory Engine | `src/agent_memory/memory.py` | Validated memory creation, retrieval, listing and supersession. |
+| Search Engine | `src/agent_memory/search.py` | FTS5 + weighted BM25 active-memory search with filters. |
+| Query Expansion | `src/agent_memory/query_expansion.py` | Experimental prefix/variant normalization approaches; not integrated into production search. |
+| Database Module | `src/agent_memory/database.py` | Connection context manager, WAL/config checks and integrity validation. |
+| Vault Module | `src/agent_memory/vault.py` | Safe local Obsidian Markdown/Canvas filesystem operations. |
+| Canvas Module | `src/agent_memory/canvas.py` | JSON Canvas validation and rendering. |
+| Backup Module | `src/agent_memory/backup.py` | Verified online backup, separate-destination restore and WAL checkpoint helper. |
 
-## 3. Database Design
+## 3. Database relationships
 
-### memories
+```mermaid
+erDiagram
+    MEMORIES {
+        INTEGER id PK
+        TEXT created_at
+        TEXT agent
+        TEXT project
+        TEXT type
+        TEXT title
+        TEXT content
+        TEXT tags
+        TEXT source
+    }
+    SUPERSESSIONS {
+        INTEGER old_memory_id PK,FK
+        INTEGER new_memory_id UNIQUE,FK
+        TEXT created_at
+        TEXT reason
+    }
+    MEMORIES_FTS {
+        INTEGER rowid FK
+        TEXT title
+        TEXT content
+        TEXT tags
+    }
+    MEMORIES ||--o| SUPERSESSIONS : "old_memory_id"
+    MEMORIES ||--o| SUPERSESSIONS : "new_memory_id"
+    MEMORIES ||--|| MEMORIES_FTS : "indexed via triggers"
+```
 
-Stores the original memory records.
+### Active memory view
 
-Important fields:
+`active_memories` is a SQL view over `memories` excluding IDs referenced as `old_memory_id` in `supersessions`. Normal search joins FTS results with this view; superseded records remain stored and are accessible with `get_memory(..., include_superseded=True)`.
 
-- `id`: Unique memory identifier.
-- `created_at`: UTC creation timestamp.
-- `agent`: Agent associated with the memory.
-- `project`: Project associated with the memory.
-- `type`: Memory category.
-- `title`: Short memory heading.
-- `content`: Main memory content.
-- `tags`: Searchable tags.
-- `source`: Optional source information.
+### FTS5 synchronization triggers
 
-Supported memory types:
+- `memories_ai` inserts new rows into `memories_fts`.
+- `memories_ad` sends an FTS5 delete command for removed rows.
+- `memories_au` deletes old FTS entries and inserts updated entries.
 
-- decision
-- fact
-- preference
-- bug-fix
-- todo
+`memories_fts` uses external content (`content='memories'`, `content_rowid='id'`) and tokenizer `unicode61 remove_diacritics 2`.
 
-### supersessions
+### Supersession history
 
-Tracks when one memory replaces another.
+`supersede_memory()` acquires `BEGIN IMMEDIATE`, confirms both IDs are active, inserts a row into `supersessions`, and commits. Both memory records remain. `new_memory_id` is unique and both IDs have foreign keys to `memories(id)`.
 
-- `old_memory_id`: Previously valid memory.
-- `new_memory_id`: Replacement memory.
-- `reason`: Explanation for the replacement.
-- `created_at`: Supersession timestamp.
+## 4. Memory lifecycle
 
-Original memory records are preserved rather than deleted.
+```mermaid
+flowchart LR
+    A["Create memory"] --> B["Store row + FTS trigger"]
+    B --> C["Active in search/list"]
+    C --> D["New information arrives"]
+    D --> E["Create replacement memory"]
+    E --> F["Supersede old with reason"]
+    F --> G["Old excluded from active view"]
+    F --> H["History preserved in memories/supersessions"]
+```
 
-### active_memories
-
-A database view that excludes memories referenced as `old_memory_id` in the supersessions table.
-
-Normal retrieval operations use this view to avoid returning superseded memories.
-
-## 4. Search Architecture
-
-SQLite FTS5 indexes three fields:
-
-- Title
-- Content
-- Tags
-
-The index uses the `unicode61` tokenizer with diacritic removal.
-
-Database triggers synchronize the search index after memory insertion, deletion and updates.
-
-### BM25 Ranking
-
-Search results use weighted BM25 ranking:
-
-| Field | Weight |
-|---|---:|
-| Title | 5.0 |
-| Tags | 2.0 |
-| Content | 1.0 |
-
-This prioritizes title matches while retaining the ability to find relevant information in memory content and tags.
-
-Results are filtered to active memories and can optionally be restricted by project, agent or memory type.
-
-## 5. Memory Lifecycle
+## 5. Search and retrieval
 
 ```mermaid
 flowchart TD
-    A["Create Memory"] --> B["Store in SQLite"]
-    B --> C["Index with FTS5"]
-    C --> D["Available for Search"]
-    D --> E["New Information Arrives"]
-    E --> F["Create Replacement Memory"]
-    F --> G["Supersede Old Memory"]
-    G --> H["Preserve Both Records"]
-    H --> I["Exclude Old Memory from Active Results"]
+    Q["User query"] --> P["search_memories validation"]
+    P --> S["FTS5 MATCH"]
+    S --> R["bm25(title=5.0, content=1.0, tags=2.0)"]
+    R --> J["Join active_memories"]
+    J --> F["Optional project/agent/type filters"]
+    F --> O["ORDER BY relevance ASC LIMIT ?"]
 ```
 
-Supersession uses a write transaction with `BEGIN IMMEDIATE` to acquire the SQLite write lock before validating and recording the relationship.
+- SQL values are parameterized; filter SQL fragments are fixed.
+- BM25 weights are fixed at title 5.0, content 1.0, tags 2.0.
+- FTS5 token matching is exact (`unicode61`), no stemming.
+- Query expansion experiments (prefix expansion, conservative singular/plural variants, Porter normalization) remain in `query_expansion.py` and are not integrated into production search or MCP.
 
-Both records remain stored. Historical records can still be retrieved explicitly.
+## 6. Database reliability and WAL
 
-## 6. MCP Interface
+```mermaid
+sequenceDiagram
+    participant C as Caller
+    participant G as get_connection()
+    participant D as SQLite
+    C->>G: with get_connection(db_path)
+    G->>D: connect(timeout=5s)
+    G->>D: PRAGMA foreign_keys = ON
+    G->>D: PRAGMA busy_timeout = 5000
+    C->>D: parameterized SQL
+    alt success
+        G->>D: commit()
+    else exception
+        G->>D: rollback()
+    end
+    G->>D: close()
+```
 
-The MCP server uses stdio transport and exposes five tools:
+- Database initialization sets/validates WAL mode, foreign keys, required schema/FTS objects, `integrity_check` and `foreign_key_check`.
+- Connections apply foreign keys and busy timeout per connection, then commit/rollback/close.
+- SQLite WAL auto-checkpoint remains default; explicit `backup.checkpoint_database()` supports `PASSIVE`, `FULL`, `RESTART`, `TRUNCATE`.
+- Long write locks beyond 5 seconds produce an explicit `database is locked` error (verified in benchmarks/tests).
 
-| Tool | Purpose |
-|---|---|
-| `save_memory` | Store a new memory. |
-| `search_memories` | Search active memories. |
-| `get_memory` | Retrieve a memory by ID. |
-| `list_memories` | List active memories. |
-| `supersede_memory` | Record a replacement relationship. |
+## 7. Backup and restoration flow
 
-The MCP server delegates operations to the existing Python modules instead of duplicating database logic.
+```mermaid
+flowchart TD
+    S["Active memory.db (WAL)"] -->|read-only connection| B["Connection.backup()"]
+    B --> T["Exclusive new backup file<br/>backups/ 0700, file 0600"]
+    T --> V["verify_database()<br/>integrity, FK, schema, FTS5, counts"]
+    V -->|pass| OK["Backup accepted"]
+    V -->|fail| DEL["Delete incomplete backup + raise BackupError"]
+    OK --> R["restore_database()<br/>separate destination only"]
+    R --> RV["Verify restored DB + content digest"]
+    RV -->|pass| RO["Restored file ready for manual promotion"]
+    RV -->|fail| RD["Delete restore target + raise RestoreError"]
+```
 
-## 7. Database Reliability
+- Backups are never raw copies of live database files.
+- Restore never targets the active `memory.db`.
+- Backup/restore are Python API only and not exposed through MCP.
+- Details: [backup-recovery.md](backup-recovery.md).
 
-The database connection manager provides:
+## 8. Vault architecture
 
-- SQLite WAL journal mode.
-- Foreign-key enforcement.
-- 5-second busy timeout.
-- Automatic transaction commit on success.
-- Rollback when an operation raises an exception.
-- Connection cleanup.
+- Vault root defaults to `~/Documents/AI-Vault`; override with `AGENT_MEMORY_VAULT_PATH`.
+- All operations resolve under the configured root and reject absolute paths, traversal, symlink components, `.obsidian` and internal trash.
+- Markdown is read/written as UTF-8 preserving frontmatter, wikilinks, embeds, callouts and Mermaid.
+- Canvas files are validated against JSON Canvas node/edge rules.
+- Deletes default to vault-local `.agent-memory-trash` recovery.
 
-Database initialization verifies required schema objects, SQLite integrity and foreign-key consistency.
+## 9. Current limitations
 
-The database must already exist with the expected schema; initialization validates and configures it rather than creating a fresh schema.
+- Retrieval is lexical FTS5 BM25; no embeddings or semantic reranker.
+- Experimental query expansion is not integrated into production retrieval.
+- Schema is validated, not auto-migrated/created by initialization.
+- Backup/restore are manual; no scheduler, retention rotation or off-machine replication.
+- No encryption at rest; existing `memory.db` permissions may remain more permissive than `0600`.
+- Local single-machine storage with no sync or multi-user auth.
 
-## 8. Security Considerations
+## 10. Related documentation
 
-- SQL values use parameterized queries.
-- Memory inputs are validated before storage.
-- Database operations are local by default.
-- The real SQLite database is excluded from Git.
-- Supersession relationships use foreign-key constraints.
-
-The current implementation does not provide encryption at rest, multi-user access control or remote authentication. Local filesystem permissions remain important.
-
-## 9. Current Limitations
-
-- Retrieval uses lexical full-text search rather than vector embeddings.
-- Storage is local to one machine.
-- No automatic synchronization between separate database copies.
-- No built-in encryption at rest.
-- No automatic backup or disaster-recovery scheduler.
-- MCP integration requires a compatible client configuration.
-
-## 10. Technology Stack
-
-- Python 3.12+
-- SQLite 3 with FTS5
-- MCP Python SDK 2.4.1
-- pytest
-- setuptools
-
----
-
-Project: Agent Memory  
-Repository: https://github.com/aksbhgt/agent-memory
+- [installation.md](installation.md)
+- [database-schema.md](database-schema.md)
+- [mcp-tools.md](mcp-tools.md)
+- [backup-recovery.md](backup-recovery.md)
+- [security.md](security.md)
+- [performance.md](performance.md)
+- [retrieval-evaluation.md](retrieval-evaluation.md)
+- [retrieval-optimization.md](retrieval-optimization.md)

@@ -62,6 +62,15 @@ class MCPServerExtendedTests(unittest.IsolatedAsyncioTestCase):
 
         names = {tool.name for tool in tools}
 
+        self.assertTrue(
+            {
+                "save_memory",
+                "search_memories",
+                "get_memory",
+                "list_memories",
+                "supersede_memory",
+            }.issubset(names)
+        )
         self.assertEqual(
             names,
             {
@@ -70,6 +79,15 @@ class MCPServerExtendedTests(unittest.IsolatedAsyncioTestCase):
                 "get_memory",
                 "list_memories",
                 "supersede_memory",
+                "vault_list",
+                "vault_read",
+                "vault_search",
+                "vault_create",
+                "vault_update",
+                "vault_move",
+                "vault_delete",
+                "vault_get_structure",
+                "vault_create_canvas",
             },
         )
 
@@ -192,6 +210,89 @@ class MCPServerExtendedTests(unittest.IsolatedAsyncioTestCase):
 
         self.assertNotIn(original_id, final_ids)
         self.assertIn(replacement_id, final_ids)
+
+    async def test_existing_database_records_remain_intact(self):
+        with database.get_connection(self.test_db) as connection:
+            before = [
+                tuple(row)
+                for row in connection.execute(
+                    """
+                    SELECT id, created_at, agent, project, type, title,
+                           content, tags, source
+                    FROM memories
+                    ORDER BY id
+                    """
+                ).fetchall()
+            ]
+            supersessions_before = [
+                tuple(row)
+                for row in connection.execute(
+                    """
+                    SELECT old_memory_id, new_memory_id, created_at, reason
+                    FROM supersessions
+                    ORDER BY old_memory_id
+                    """
+                ).fetchall()
+            ]
+
+        original = await self.call_tool(
+            "save_memory",
+            {
+                "agent": "integrity-test-agent",
+                "project": "MCP-Extended-Tests",
+                "memory_type": "fact",
+                "title": "Integrity original",
+                "content": "Temporary original record.",
+            },
+        )
+        replacement = await self.call_tool(
+            "save_memory",
+            {
+                "agent": "integrity-test-agent",
+                "project": "MCP-Extended-Tests",
+                "memory_type": "fact",
+                "title": "Integrity replacement",
+                "content": "Temporary replacement record.",
+            },
+        )
+
+        await self.call_tool(
+            "supersede_memory",
+            {
+                "old_memory_id": original[0]["memory_id"],
+                "new_memory_id": replacement[0]["memory_id"],
+                "reason": "Integrity test supersession.",
+            },
+        )
+
+        with database.get_connection(self.test_db) as connection:
+            after = [
+                tuple(row)
+                for row in connection.execute(
+                    """
+                    SELECT id, created_at, agent, project, type, title,
+                           content, tags, source
+                    FROM memories
+                    ORDER BY id
+                    """
+                ).fetchall()
+            ]
+            supersessions_after = [
+                tuple(row)
+                for row in connection.execute(
+                    """
+                    SELECT old_memory_id, new_memory_id, created_at, reason
+                    FROM supersessions
+                    ORDER BY old_memory_id
+                    """
+                ).fetchall()
+            ]
+
+        self.assertEqual(after[: len(before)], before)
+        self.assertEqual(
+            supersessions_after[: len(supersessions_before)],
+            supersessions_before,
+        )
 
 
 if __name__ == "__main__":

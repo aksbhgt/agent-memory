@@ -23,7 +23,33 @@ def recall_at_k(retrieved_ids, relevant_ids, k):
 
     return len(set(retrieved_ids[:k]) & relevant_ids) / len(relevant_ids)
 
+def precision_at_1(retrieved_ids, relevant_ids):
+    return precision_at_k(retrieved_ids, relevant_ids, 1)
 
+
+def ndcg_at_k(retrieved_ids, relevant_ids, k):
+    if not isinstance(k, int) or isinstance(k, bool) or k < 1:
+        raise ValueError("k must be a positive integer")
+
+    if not relevant_ids:
+        return 0.0
+
+    import math
+
+    dcg = sum(
+        1.0 / math.log2(rank + 1)
+        for rank, memory_id in enumerate(retrieved_ids[:k], start=1)
+        if memory_id in relevant_ids
+    )
+
+    ideal_relevant = min(len(relevant_ids), k)
+
+    idcg = sum(
+        1.0 / math.log2(rank + 1)
+        for rank in range(1, ideal_relevant + 1)
+    )
+
+    return dcg / idcg if idcg else 0.0
 def mean_reciprocal_rank(retrieved_ids, relevant_ids):
     for rank, memory_id in enumerate(retrieved_ids, start=1):
         if memory_id in relevant_ids:
@@ -368,11 +394,36 @@ class RetrievalEvaluationTests(unittest.TestCase):
         self.assertAlmostEqual(
             mean_reciprocal_rank(retrieved, relevant), 0.5
         )
+        self.assertAlmostEqual(
+            precision_at_1(retrieved, relevant), 0.0
+        )
+
+        self.assertAlmostEqual(
+            ndcg_at_k(retrieved, relevant, 5),
+            0.6509209298,
+            places=6,
+        )
+
+    def test_new_metrics_edge_cases(self):
+        self.assertEqual(precision_at_1([], {10}), 0.0)
+        self.assertEqual(precision_at_1([10], set()), 0.0)
+
+        self.assertEqual(ndcg_at_k([], {10}, 5), 0.0)
+        self.assertEqual(ndcg_at_k([10, 20], set(), 5), 0.0)
+        self.assertEqual(ndcg_at_k([10, 20], {10, 20}, 2), 1.0)
+
+        for invalid_k in (0, -1, True, 1.5):
+            with self.subTest(k=invalid_k):
+                with self.assertRaises(ValueError):
+                    ndcg_at_k([10], {10}, invalid_k)
+
 
     def test_multi_query_retrieval_baseline(self):
         precision_scores = []
         recall_scores = []
         mrr_scores = []
+        precision_at_1_scores = []
+        ndcg_scores = []
 
         print("\n========== MULTI-QUERY RETRIEVAL BASELINE ==========")
 
@@ -382,57 +433,51 @@ class RetrievalEvaluationTests(unittest.TestCase):
                 limit=5,
                 project="retrieval-evaluation",
             )
-
             retrieved_ids = [item["id"] for item in results]
             relevant_ids = case["relevant_ids"]
 
-            precision = precision_at_k(
-                retrieved_ids, relevant_ids, 5
-            )
-            recall = recall_at_k(
-                retrieved_ids, relevant_ids, 5
-            )
-            mrr = mean_reciprocal_rank(
-                retrieved_ids, relevant_ids
-            )
+            precision = precision_at_k(retrieved_ids, relevant_ids, 5)
+            recall = recall_at_k(retrieved_ids, relevant_ids, 5)
+            mrr = mean_reciprocal_rank(retrieved_ids, relevant_ids)
+            p_at_1 = precision_at_1(retrieved_ids, relevant_ids)
+            ndcg = ndcg_at_k(retrieved_ids, relevant_ids, 5)
 
             precision_scores.append(precision)
             recall_scores.append(recall)
             mrr_scores.append(mrr)
+            precision_at_1_scores.append(p_at_1)
+            ndcg_scores.append(ndcg)
 
             print(f"\nQuery: {query}")
             print(f"Retrieved IDs: {retrieved_ids}")
             print(f"Relevant IDs: {sorted(relevant_ids)}")
+            print(f"Precision@1: {p_at_1:.3f}")
             print(f"Precision@5: {precision:.3f}")
             print(f"Recall@5: {recall:.3f}")
             print(f"MRR: {mrr:.3f}")
+            print(f"NDCG@5: {ndcg:.3f}")
 
-            # Every query must return five active results.
             self.assertEqual(len(results), 5)
-
-            # All known relevant records must be retrieved.
             self.assertEqual(recall, 1.0)
 
-            # Every metric must remain within valid bounds.
-            self.assertGreaterEqual(precision, 0.0)
-            self.assertLessEqual(precision, 1.0)
-            self.assertGreaterEqual(recall, 0.0)
-            self.assertLessEqual(recall, 1.0)
-            self.assertGreaterEqual(mrr, 0.0)
-            self.assertLessEqual(mrr, 1.0)
+            for metric in (precision, recall, mrr, p_at_1, ndcg):
+                self.assertGreaterEqual(metric, 0.0)
+                self.assertLessEqual(metric, 1.0)
 
-            # Superseded records must never appear in active results.
             self.assertTrue(
                 self.superseded_ids.isdisjoint(retrieved_ids)
             )
 
         print("\n========== MACRO AVERAGES ==========")
         print(f"Queries evaluated: {len(self.cases)}")
+        print(f"Precision@1: {mean(precision_at_1_scores):.3f}")
         print(f"Precision@5: {mean(precision_scores):.3f}")
         print(f"Recall@5: {mean(recall_scores):.3f}")
         print(f"MRR: {mean(mrr_scores):.3f}")
+        print(f"NDCG@5: {mean(ndcg_scores):.3f}")
 
         self.assertEqual(len(self.cases), 5)
+
 
 
 if __name__ == "__main__":

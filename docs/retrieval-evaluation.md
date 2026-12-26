@@ -78,11 +78,13 @@ The baseline indicates strong recall and reasonably good early ranking, while pr
 
 ## 6. Test Results
 
-Full regression suite:
+Historical Day 1 regression suite:
 
 - 28 tests passed.
 - 57 subtests passed.
 - No failures.
+
+Current suite status and expanded evaluation details are maintained in the repository tests and `benchmarks/REPORT.md`.
 
 The evaluation tests use an isolated temporary SQLite database created from the existing schema. The real project database is not modified.
 

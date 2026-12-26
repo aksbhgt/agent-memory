@@ -1,0 +1,1757 @@
+{
+  "config": {
+    "sizes": [
+      100,
+      1000,
+      10000
+    ],
+    "seed": 42,
+    "repeats": 50,
+    "smoke": false
+  },
+  "environment": {
+    "timestamp_utc": "2026-12-26T05:11:33.281735+00:00",
+    "python_version": "3.12.3",
+    "python_full_version": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "sqlite_version": "3.45.1",
+    "sqlite_threadsafety": 3,
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i3-1115G4 @ 3.00GHz",
+    "cpu_count": 4,
+    "memory_total_bytes": 8054685696,
+    "busy_timeout_ms": 5000,
+    "bm25_weights": {
+      "title": 5.0,
+      "content": 1.0,
+      "tags": 2.0
+    }
+  },
+  "datasets": [
+    {
+      "dataset_size": 100,
+      "seed": 142,
+      "temp_directory": "/tmp/agent-memory-bench-100-d4q8ctw2",
+      "insertion": {
+        "count": 100,
+        "total_seconds": 0.30437528699985705,
+        "memories_per_second": 328.54178466876306,
+        "error_count": 0
+      },
+      "supersession_setup": {
+        "count": 10,
+        "total_seconds": 0.03231530099947122,
+        "error_count": 0
+      },
+      "record_counts": {
+        "memories": 100,
+        "active": 90,
+        "supersessions": 10
+      },
+      "retrieval": {
+        "single_lookup": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 0.49756567994336365,
+          "median_ms": 0.4138100002819556,
+          "p95_ms": 0.6032495002273207,
+          "p99_ms": 1.7956826895988303,
+          "min_ms": 0.352386000486149,
+          "max_ms": 2.76113899963093
+        },
+        "active_memory_list_limit_20": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 0.7553404599275382,
+          "median_ms": 0.7373559997176926,
+          "p95_ms": 1.0206608003500148,
+          "p99_ms": 1.1329644299439678,
+          "min_ms": 0.5777879996458068,
+          "max_ms": 1.1562850004338543
+        }
+      },
+      "fts_queries": {
+        "exact_phrase": {
+          "query": "\"connection pooling\"",
+          "limit": 5,
+          "result_count": 4,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.6826581399400311,
+            "median_ms": 0.6230689996300498,
+            "p95_ms": 1.0242782499972234,
+            "p99_ms": 1.1746984796809554,
+            "min_ms": 0.5740039996453561,
+            "max_ms": 1.2285239999982878
+          }
+        },
+        "multi_term": {
+          "query": "python virtual environment",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.8100000000013097,
+            "median_ms": 0.6797794999329199,
+            "p95_ms": 1.2975412003925157,
+            "p99_ms": 1.488263199853463,
+            "min_ms": 0.6297809995885473,
+            "max_ms": 1.619005000065954
+          }
+        },
+        "content_heavy": {
+          "query": "configure pgbouncer reuse database sessions efficiently",
+          "limit": 5,
+          "result_count": 4,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.8193201200083422,
+            "median_ms": 0.8114429997476691,
+            "p95_ms": 0.9399834999385346,
+            "p99_ms": 1.008389430026,
+            "min_ms": 0.7553200002803351,
+            "max_ms": 1.029897000080382
+          }
+        },
+        "broad_limit_1": {
+          "query": "database",
+          "limit": 1,
+          "result_count": 1,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.5683301600220148,
+            "median_ms": 0.5600589997811767,
+            "p95_ms": 0.6218555502073286,
+            "p99_ms": 0.6409283593438886,
+            "min_ms": 0.5299729991747881,
+            "max_ms": 0.6424159992093337
+          }
+        },
+        "broad_limit_50": {
+          "query": "database",
+          "limit": 50,
+          "result_count": 12,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.6808023999474244,
+            "median_ms": 0.6523204997392895,
+            "p95_ms": 0.8014921502308424,
+            "p99_ms": 1.0435545097971035,
+            "min_ms": 0.6118230003266945,
+            "max_ms": 1.2637119998544222
+          }
+        }
+      },
+      "query_expansion": {
+        "baseline": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.7122221639838244,
+            "median_ms": 0.6587090001630713,
+            "p95_ms": 1.0708936497849204,
+            "p99_ms": 1.2961026403627325,
+            "min_ms": 0.5299729991747881,
+            "max_ms": 1.619005000065954
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.6826581399400311,
+                "median_ms": 0.6230689996300498,
+                "p95_ms": 1.0242782499972234,
+                "p99_ms": 1.1746984796809554,
+                "min_ms": 0.5740039996453561,
+                "max_ms": 1.2285239999982878
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8100000000013097,
+                "median_ms": 0.6797794999329199,
+                "p95_ms": 1.2975412003925157,
+                "p99_ms": 1.488263199853463,
+                "min_ms": 0.6297809995885473,
+                "max_ms": 1.619005000065954
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8193201200083422,
+                "median_ms": 0.8114429997476691,
+                "p95_ms": 0.9399834999385346,
+                "p99_ms": 1.008389430026,
+                "min_ms": 0.7553200002803351,
+                "max_ms": 1.029897000080382
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.5683301600220148,
+                "median_ms": 0.5600589997811767,
+                "p95_ms": 0.6218555502073286,
+                "p99_ms": 0.6409283593438886,
+                "min_ms": 0.5299729991747881,
+                "max_ms": 0.6424159992093337
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 12,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.6808023999474244,
+                "median_ms": 0.6523204997392895,
+                "p95_ms": 0.8014921502308424,
+                "p99_ms": 1.0435545097971035,
+                "min_ms": 0.6118230003266945,
+                "max_ms": 1.2637119998544222
+              }
+            }
+          }
+        },
+        "prefix_expansion": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.7175323000083154,
+            "median_ms": 0.6857865000711172,
+            "p95_ms": 0.9238018000360171,
+            "p99_ms": 1.248678349475083,
+            "min_ms": 0.5439599999590428,
+            "max_ms": 1.4055069996175007,
+            "overhead_by_mean_percent": 0.7455729817208456,
+            "overhead_by_median_percent": 4.110692263403492
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.6601063399830309,
+                "median_ms": 0.6448090002777462,
+                "p95_ms": 0.7574996496714448,
+                "p99_ms": 0.768524830118622,
+                "min_ms": 0.6071939997127629,
+                "max_ms": 0.7689820004088688
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.7278173999657156,
+                "median_ms": 0.7091630000104487,
+                "p95_ms": 0.841761250194395,
+                "p99_ms": 1.0350146600558214,
+                "min_ms": 0.6630020006923587,
+                "max_ms": 1.1170730003868812
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.9007288000066183,
+                "median_ms": 0.8531770004083228,
+                "p95_ms": 1.241822149768267,
+                "p99_ms": 1.4030927699695894,
+                "min_ms": 0.8040170005187974,
+                "max_ms": 1.4055069996175007
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.5953532600324252,
+                "median_ms": 0.58621799962566,
+                "p95_ms": 0.6770897995465928,
+                "p99_ms": 0.7619316402724507,
+                "min_ms": 0.5439599999590428,
+                "max_ms": 0.7634820003659115
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 12,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.7036557000537869,
+                "median_ms": 0.6650760001321032,
+                "p95_ms": 0.8940004503529051,
+                "p99_ms": 1.08798985024805,
+                "min_ms": 0.618802999269974,
+                "max_ms": 1.1235319998377236
+              }
+            }
+          }
+        },
+        "conservative_variants": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.8054126959759742,
+            "median_ms": 0.7467370000995288,
+            "p95_ms": 1.180737350068739,
+            "p99_ms": 1.4982245394821794,
+            "min_ms": 0.5742070006817812,
+            "max_ms": 1.6398230000049807,
+            "overhead_by_mean_percent": 13.084475140577942,
+            "overhead_by_median_percent": 13.363715983031218
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.6918713199411286,
+                "median_ms": 0.6694060002701008,
+                "p95_ms": 0.8286635998501879,
+                "p99_ms": 0.873581379883035,
+                "min_ms": 0.6294509994404507,
+                "max_ms": 0.8911909999369527
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8442667000053916,
+                "median_ms": 0.8003569996617443,
+                "p95_ms": 1.1240024499329584,
+                "p99_ms": 1.4867151499038296,
+                "min_ms": 0.7574470000690781,
+                "max_ms": 1.6398230000049807
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 4,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.1078475199610693,
+                "median_ms": 1.0698694995880942,
+                "p95_ms": 1.4072518498323914,
+                "p99_ms": 1.562550489907153,
+                "min_ms": 0.9959810004147585,
+                "max_ms": 1.5820520002307603
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.6004664599822718,
+                "median_ms": 0.5992759997752728,
+                "p95_ms": 0.6396111499270773,
+                "p99_ms": 0.6527526498575753,
+                "min_ms": 0.5742070006817812,
+                "max_ms": 0.6576109999514301
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 12,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.7826114799900097,
+                "median_ms": 0.7300244997168193,
+                "p95_ms": 1.136883049730386,
+                "p99_ms": 1.2381393096984539,
+                "min_ms": 0.654450000183715,
+                "max_ms": 1.2601309999809018
+              }
+            }
+          }
+        }
+      },
+      "concurrency": {
+        "simultaneous_readers": {
+          "threads": 4,
+          "operations_per_thread": 10,
+          "total_operations": 40,
+          "elapsed_seconds": 0.026276358000359323,
+          "throughput_ops_per_second": 1522.280979710088,
+          "latency": {
+            "sample_count": 40,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 2.4838463750029405,
+            "median_ms": 2.424604000225372,
+            "p95_ms": 3.611867399422408,
+            "p99_ms": 3.6355579102018964,
+            "min_ms": 0.9374190003654803,
+            "max_ms": 3.6462170000959304
+          },
+          "errors": [],
+          "total_rows_returned": 208
+        },
+        "mixed_readers_writers": {
+          "reader_threads": 2,
+          "writer_threads": 2,
+          "reader_operations": 20,
+          "writer_operations": 10,
+          "total_operations": 30,
+          "elapsed_seconds": 0.03090702900044562,
+          "throughput_ops_per_second": 970.6529863989017,
+          "reader_latency": {
+            "sample_count": 20,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.6655621999689174,
+            "median_ms": 1.576388499870518,
+            "p95_ms": 2.2934054996767372,
+            "p99_ms": 2.3618130999420828,
+            "min_ms": 1.1796389999290113,
+            "max_ms": 2.378915000008419
+          },
+          "writer_latency": {
+            "sample_count": 10,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 4.762896699958219,
+            "median_ms": 2.1859204998690984,
+            "p95_ms": 15.91304065036637,
+            "p99_ms": 20.54837293041601,
+            "min_ms": 1.9595789999584667,
+            "max_ms": 21.707206000428414
+          },
+          "error_count": 0,
+          "error_rate": 0.0,
+          "errors": []
+        },
+        "short_lock_wait": {
+          "lock_hold_seconds": 0.2,
+          "writer_elapsed_seconds": 0.2385142610000912,
+          "error": null,
+          "succeeded": true
+        },
+        "busy_timeout_test": {
+          "configured_busy_timeout_ms": 5000,
+          "elapsed_seconds": 5.009107129000768,
+          "error": "OperationalError: database is locked",
+          "timed_out": true
+        }
+      },
+      "storage": {
+        "before_checkpoint": {
+          "database_size_bytes": 131072,
+          "wal_size_bytes": 0,
+          "shm_size_bytes": 0
+        },
+        "checkpoint_seconds": 0.00097107299916388,
+        "checkpoint_result": {
+          "success": true,
+          "database": "/tmp/agent-memory-bench-100-d4q8ctw2/data/memory.db",
+          "mode": "TRUNCATE",
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "database_size_bytes": 131072,
+        "wal_size_bytes": 0,
+        "shm_size_bytes": 0,
+        "fts_index_bytes": 61440,
+        "total_pages_bytes": 126976,
+        "text_payload_bytes": 30622,
+        "fts_index_percent_of_database": 46.875,
+        "counts_after_concurrency": {
+          "memories": 111,
+          "active": 101,
+          "supersessions": 10
+        }
+      },
+      "backup_restore": {
+        "repetitions": 3,
+        "backup_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 11.16261700008181,
+          "median_ms": 9.427046000382688,
+          "p95_ms": 15.160547299637983,
+          "p99_ms": 15.670191859571787,
+          "min_ms": 8.263202000307501,
+          "max_ms": 15.797602999555238
+        },
+        "verify_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 2.9163846672114837,
+          "median_ms": 2.925995000623516,
+          "p95_ms": 3.4352276004938176,
+          "p99_ms": 3.480492720482289,
+          "min_ms": 2.331350000531529,
+          "max_ms": 3.4918090004794067
+        },
+        "restore_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 13.48597600008361,
+          "median_ms": 12.803890000213869,
+          "p95_ms": 15.962422900247475,
+          "p99_ms": 16.243181380250462,
+          "min_ms": 11.340666999785753,
+          "max_ms": 16.31337100025121
+        },
+        "backup_size_bytes": 131072,
+        "backup_size_median_bytes": 131072,
+        "details": [
+          {
+            "backup_bytes": 131072,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 111,
+            "restored_memory_count": 111,
+            "restored_fts_search_match_count": 25
+          },
+          {
+            "backup_bytes": 131072,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 111,
+            "restored_memory_count": 111,
+            "restored_fts_search_match_count": 25
+          },
+          {
+            "backup_bytes": 131072,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 111,
+            "restored_memory_count": 111,
+            "restored_fts_search_match_count": 25
+          }
+        ]
+      }
+    },
+    {
+      "dataset_size": 1000,
+      "seed": 1042,
+      "temp_directory": "/tmp/agent-memory-bench-1000-_cmmmt4d",
+      "insertion": {
+        "count": 1000,
+        "total_seconds": 3.232580513999892,
+        "memories_per_second": 309.3503767869441,
+        "error_count": 0
+      },
+      "supersession_setup": {
+        "count": 100,
+        "total_seconds": 0.26586822900026164,
+        "error_count": 0
+      },
+      "record_counts": {
+        "memories": 1000,
+        "active": 900,
+        "supersessions": 100
+      },
+      "retrieval": {
+        "single_lookup": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 0.5682154600435751,
+          "median_ms": 0.5295915002534457,
+          "p95_ms": 0.8025841500057134,
+          "p99_ms": 1.0539101497852241,
+          "min_ms": 0.4909429999315762,
+          "max_ms": 1.1093609991803532
+        },
+        "active_memory_list_limit_20": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 2.2837829799937026,
+          "median_ms": 2.173795500311826,
+          "p95_ms": 2.6511182998547156,
+          "p99_ms": 3.706662389804475,
+          "min_ms": 2.0468229995458387,
+          "max_ms": 4.489529999773367
+        }
+      },
+      "fts_queries": {
+        "exact_phrase": {
+          "query": "\"connection pooling\"",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.8250802800466772,
+            "median_ms": 0.8067110002230038,
+            "p95_ms": 1.031285149656469,
+            "p99_ms": 1.0872297702826472,
+            "min_ms": 0.7571860005555209,
+            "max_ms": 1.1045890005334513
+          }
+        },
+        "multi_term": {
+          "query": "python virtual environment",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.0257631600325112,
+            "median_ms": 1.0112025001944858,
+            "p95_ms": 1.199099249970459,
+            "p99_ms": 1.426036310449489,
+            "min_ms": 0.85745200067322,
+            "max_ms": 1.5982620006980142
+          }
+        },
+        "content_heavy": {
+          "query": "configure pgbouncer reuse database sessions efficiently",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.2093489200560725,
+            "median_ms": 1.2175745000604365,
+            "p95_ms": 1.3232367500677356,
+            "p99_ms": 1.3753721600278368,
+            "min_ms": 1.0467390002304455,
+            "max_ms": 1.3755760001004091
+          }
+        },
+        "broad_limit_1": {
+          "query": "database",
+          "limit": 1,
+          "result_count": 1,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 0.8664792199124349,
+            "median_ms": 0.8515644999533833,
+            "p95_ms": 0.969754000288958,
+            "p99_ms": 1.048067989922856,
+            "min_ms": 0.8027439998841146,
+            "max_ms": 1.0896439998759888
+          }
+        },
+        "broad_limit_50": {
+          "query": "database",
+          "limit": 50,
+          "result_count": 50,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.7423475600298843,
+            "median_ms": 1.6757614998823556,
+            "p95_ms": 2.2444509000251855,
+            "p99_ms": 2.4096992101840433,
+            "min_ms": 1.4474380004685372,
+            "max_ms": 2.537819999815838
+          }
+        }
+      },
+      "query_expansion": {
+        "baseline": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.133803828015516,
+            "median_ms": 1.0200844999417313,
+            "p95_ms": 1.8000551997374705,
+            "p99_ms": 2.2431077800411,
+            "min_ms": 0.7571860005555209,
+            "max_ms": 2.537819999815838
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8250802800466772,
+                "median_ms": 0.8067110002230038,
+                "p95_ms": 1.031285149656469,
+                "p99_ms": 1.0872297702826472,
+                "min_ms": 0.7571860005555209,
+                "max_ms": 1.1045890005334513
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.0257631600325112,
+                "median_ms": 1.0112025001944858,
+                "p95_ms": 1.199099249970459,
+                "p99_ms": 1.426036310449489,
+                "min_ms": 0.85745200067322,
+                "max_ms": 1.5982620006980142
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.2093489200560725,
+                "median_ms": 1.2175745000604365,
+                "p95_ms": 1.3232367500677356,
+                "p99_ms": 1.3753721600278368,
+                "min_ms": 1.0467390002304455,
+                "max_ms": 1.3755760001004091
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8664792199124349,
+                "median_ms": 0.8515644999533833,
+                "p95_ms": 0.969754000288958,
+                "p99_ms": 1.048067989922856,
+                "min_ms": 0.8027439998841146,
+                "max_ms": 1.0896439998759888
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.7423475600298843,
+                "median_ms": 1.6757614998823556,
+                "p95_ms": 2.2444509000251855,
+                "p99_ms": 2.4096992101840433,
+                "min_ms": 1.4474380004685372,
+                "max_ms": 2.537819999815838
+              }
+            }
+          }
+        },
+        "prefix_expansion": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.2088923639566929,
+            "median_ms": 1.0756275000858295,
+            "p95_ms": 1.858381450165325,
+            "p99_ms": 2.3856874503780996,
+            "min_ms": 0.814910999906715,
+            "max_ms": 3.090523999162542,
+            "overhead_by_mean_percent": 6.622709686260579,
+            "overhead_by_median_percent": 5.444941095298564
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.8934330399642931,
+                "median_ms": 0.8629424996797752,
+                "p95_ms": 1.054205350101256,
+                "p99_ms": 1.3020707701161882,
+                "min_ms": 0.814910999906715,
+                "max_ms": 1.346576000287314
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.9975215599297371,
+                "median_ms": 0.9380799997416034,
+                "p95_ms": 1.3763968498551544,
+                "p99_ms": 1.5730389598775216,
+                "min_ms": 0.8737429998291191,
+                "max_ms": 1.6354629997294978
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.2063905599461577,
+                "median_ms": 1.1873210000885592,
+                "p95_ms": 1.334601900225607,
+                "p99_ms": 1.5951884002970464,
+                "min_ms": 1.1302510001769406,
+                "max_ms": 1.7629840003792197
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.1352744799296488,
+                "median_ms": 1.0301194997737184,
+                "p95_ms": 1.6611296500286694,
+                "p99_ms": 2.02819409996664,
+                "min_ms": 0.9545219991196063,
+                "max_ms": 2.076022999972338
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.8118421800136275,
+                "median_ms": 1.6808669997772085,
+                "p95_ms": 2.3873712504155264,
+                "p99_ms": 2.9013825295442066,
+                "min_ms": 1.558178999403026,
+                "max_ms": 3.090523999162542
+              }
+            }
+          }
+        },
+        "conservative_variants": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.299079012034781,
+            "median_ms": 1.1067280001952895,
+            "p95_ms": 1.8184617002134469,
+            "p99_ms": 2.711589189757433,
+            "min_ms": 0.8304530001623789,
+            "max_ms": 2.8212289998919005,
+            "overhead_by_mean_percent": 14.577052920040344,
+            "overhead_by_median_percent": 8.493757160167355
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 0.9510830200633791,
+                "median_ms": 0.892002999989927,
+                "p95_ms": 1.3380886498907776,
+                "p99_ms": 1.654396380345133,
+                "min_ms": 0.8304530001623789,
+                "max_ms": 1.8053840003631194
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.05795178002154,
+                "median_ms": 1.0310139996363432,
+                "p95_ms": 1.1769178503072908,
+                "p99_ms": 1.38930593000623,
+                "min_ms": 0.9925689992087428,
+                "max_ms": 1.4832599999863305
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.5370608400553465,
+                "median_ms": 1.5307990001929284,
+                "p95_ms": 1.7586902999937593,
+                "p99_ms": 1.7861078900659777,
+                "min_ms": 1.3910919997215387,
+                "max_ms": 1.806266000130563
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.1048423000283947,
+                "median_ms": 1.0578169999462261,
+                "p95_ms": 1.4785506502448689,
+                "p99_ms": 1.665443339597914,
+                "min_ms": 0.9938570001395419,
+                "max_ms": 1.6715849997126497
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 1.844457120005245,
+                "median_ms": 1.7189684999721067,
+                "p95_ms": 2.7116679497794394,
+                "p99_ms": 2.800561290314363,
+                "min_ms": 1.6148129998327931,
+                "max_ms": 2.8212289998919005
+              }
+            }
+          }
+        }
+      },
+      "concurrency": {
+        "simultaneous_readers": {
+          "threads": 4,
+          "operations_per_thread": 10,
+          "total_operations": 40,
+          "elapsed_seconds": 0.03485941700000694,
+          "throughput_ops_per_second": 1147.4661208474035,
+          "latency": {
+            "sample_count": 40,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 3.3885609500657665,
+            "median_ms": 3.1819440005165234,
+            "p95_ms": 5.211528649988395,
+            "p99_ms": 5.438129149797533,
+            "min_ms": 1.424445000338892,
+            "max_ms": 5.562661999647389
+          },
+          "errors": [],
+          "total_rows_returned": 528
+        },
+        "mixed_readers_writers": {
+          "reader_threads": 2,
+          "writer_threads": 2,
+          "reader_operations": 20,
+          "writer_operations": 10,
+          "total_operations": 30,
+          "elapsed_seconds": 0.03200043499964522,
+          "throughput_ops_per_second": 937.4872560430069,
+          "reader_latency": {
+            "sample_count": 20,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 1.9747350999296032,
+            "median_ms": 1.9335614997544326,
+            "p95_ms": 2.8636423499847297,
+            "p99_ms": 2.9724644703674126,
+            "min_ms": 1.201360999402823,
+            "max_ms": 2.999670000463084
+          },
+          "writer_latency": {
+            "sample_count": 10,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 4.95983509990765,
+            "median_ms": 2.3042214997985866,
+            "p95_ms": 16.35148359960111,
+            "p99_ms": 21.304497519513465,
+            "min_ms": 1.8742490001386614,
+            "max_ms": 22.542750999491545
+          },
+          "error_count": 0,
+          "error_rate": 0.0,
+          "errors": []
+        },
+        "short_lock_wait": {
+          "lock_hold_seconds": 0.2,
+          "writer_elapsed_seconds": 0.2334468460003336,
+          "error": null,
+          "succeeded": true
+        },
+        "busy_timeout_test": null
+      },
+      "storage": {
+        "before_checkpoint": {
+          "database_size_bytes": 700416,
+          "wal_size_bytes": 0,
+          "shm_size_bytes": 0
+        },
+        "checkpoint_seconds": 0.0009060760003194446,
+        "checkpoint_result": {
+          "success": true,
+          "database": "/tmp/agent-memory-bench-1000-_cmmmt4d/data/memory.db",
+          "mode": "TRUNCATE",
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "database_size_bytes": 700416,
+        "wal_size_bytes": 0,
+        "shm_size_bytes": 0,
+        "fts_index_bytes": 245760,
+        "total_pages_bytes": 692224,
+        "text_payload_bytes": 297370,
+        "fts_index_percent_of_database": 35.08771929824561,
+        "counts_after_concurrency": {
+          "memories": 1011,
+          "active": 911,
+          "supersessions": 100
+        }
+      },
+      "backup_restore": {
+        "repetitions": 3,
+        "backup_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 20.29014133313467,
+          "median_ms": 16.39644699935161,
+          "p95_ms": 27.585278499827833,
+          "p99_ms": 28.579841299870168,
+          "min_ms": 15.64549500017165,
+          "max_ms": 28.82848199988075
+        },
+        "verify_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 6.910318000033537,
+          "median_ms": 5.6066030001602485,
+          "p95_ms": 9.31171309966885,
+          "p99_ms": 9.64105621962517,
+          "min_ms": 5.400959000326111,
+          "max_ms": 9.72339199961425
+        },
+        "restore_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 29.079160000340682,
+          "median_ms": 27.3644510007216,
+          "p95_ms": 32.892952100428374,
+          "p99_ms": 33.38437442040231,
+          "min_ms": 26.365798999904655,
+          "max_ms": 33.50723000039579
+        },
+        "backup_size_bytes": 700416,
+        "backup_size_median_bytes": 700416,
+        "details": [
+          {
+            "backup_bytes": 700416,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 1011,
+            "restored_memory_count": 1011,
+            "restored_fts_search_match_count": 160
+          },
+          {
+            "backup_bytes": 700416,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 1011,
+            "restored_memory_count": 1011,
+            "restored_fts_search_match_count": 160
+          },
+          {
+            "backup_bytes": 700416,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 1011,
+            "restored_memory_count": 1011,
+            "restored_fts_search_match_count": 160
+          }
+        ]
+      }
+    },
+    {
+      "dataset_size": 10000,
+      "seed": 10042,
+      "temp_directory": "/tmp/agent-memory-bench-10000-y_7nh5e0",
+      "insertion": {
+        "count": 10000,
+        "total_seconds": 33.63448026199967,
+        "memories_per_second": 297.31394456236114,
+        "error_count": 0
+      },
+      "supersession_setup": {
+        "count": 1000,
+        "total_seconds": 4.13088848300049,
+        "error_count": 0
+      },
+      "record_counts": {
+        "memories": 10000,
+        "active": 9000,
+        "supersessions": 1000
+      },
+      "retrieval": {
+        "single_lookup": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 0.6771228999969026,
+          "median_ms": 0.6292594998740242,
+          "p95_ms": 0.9773111998583772,
+          "p99_ms": 1.140295080067517,
+          "min_ms": 0.48373499976150924,
+          "max_ms": 1.1957670003539533
+        },
+        "active_memory_list_limit_20": {
+          "sample_count": 50,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 30.826271299974906,
+          "median_ms": 30.883274499501567,
+          "p95_ms": 36.409417449931425,
+          "p99_ms": 38.24982828010434,
+          "min_ms": 21.8124369994257,
+          "max_ms": 39.139192000220646
+        }
+      },
+      "fts_queries": {
+        "exact_phrase": {
+          "query": "\"connection pooling\"",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 6.400955159951991,
+            "median_ms": 6.0224184999242425,
+            "p95_ms": 9.66909919943646,
+            "p99_ms": 11.92496418998416,
+            "min_ms": 3.7137920007808134,
+            "max_ms": 13.874168999791436
+          }
+        },
+        "multi_term": {
+          "query": "python virtual environment",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 5.571562719978829,
+            "median_ms": 5.588197000179207,
+            "p95_ms": 6.325715149478128,
+            "p99_ms": 6.622220090248447,
+            "min_ms": 3.5861140004271874,
+            "max_ms": 6.726374000209034
+          }
+        },
+        "content_heavy": {
+          "query": "configure pgbouncer reuse database sessions efficiently",
+          "limit": 5,
+          "result_count": 5,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 8.446122960085631,
+            "median_ms": 7.543382499989093,
+            "p95_ms": 12.57177570037129,
+            "p99_ms": 13.699251930147511,
+            "min_ms": 6.172851999508566,
+            "max_ms": 13.761404999968363
+          }
+        },
+        "broad_limit_1": {
+          "query": "database",
+          "limit": 1,
+          "result_count": 1,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 11.741188740015787,
+            "median_ms": 11.500155000248924,
+            "p95_ms": 16.01778225040107,
+            "p99_ms": 16.48531449967777,
+            "min_ms": 7.147180999709235,
+            "max_ms": 16.62729199961177
+          }
+        },
+        "broad_limit_50": {
+          "query": "database",
+          "limit": 50,
+          "result_count": 50,
+          "latency": {
+            "sample_count": 50,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 13.432360919941857,
+            "median_ms": 13.358553000216489,
+            "p95_ms": 18.38247680011591,
+            "p99_ms": 19.631450059341656,
+            "min_ms": 9.773576999577926,
+            "max_ms": 20.15349899920693
+          }
+        }
+      },
+      "query_expansion": {
+        "baseline": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 9.118438099994819,
+            "median_ms": 8.013556000150857,
+            "p95_ms": 15.56301675045688,
+            "p99_ms": 18.370683360089966,
+            "min_ms": 3.5861140004271874,
+            "max_ms": 20.15349899920693
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 6.400955159951991,
+                "median_ms": 6.0224184999242425,
+                "p95_ms": 9.66909919943646,
+                "p99_ms": 11.92496418998416,
+                "min_ms": 3.7137920007808134,
+                "max_ms": 13.874168999791436
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 5.571562719978829,
+                "median_ms": 5.588197000179207,
+                "p95_ms": 6.325715149478128,
+                "p99_ms": 6.622220090248447,
+                "min_ms": 3.5861140004271874,
+                "max_ms": 6.726374000209034
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 8.446122960085631,
+                "median_ms": 7.543382499989093,
+                "p95_ms": 12.57177570037129,
+                "p99_ms": 13.699251930147511,
+                "min_ms": 6.172851999508566,
+                "max_ms": 13.761404999968363
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 11.741188740015787,
+                "median_ms": 11.500155000248924,
+                "p95_ms": 16.01778225040107,
+                "p99_ms": 16.48531449967777,
+                "min_ms": 7.147180999709235,
+                "max_ms": 16.62729199961177
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 13.432360919941857,
+                "median_ms": 13.358553000216489,
+                "p95_ms": 18.38247680011591,
+                "p99_ms": 19.631450059341656,
+                "min_ms": 9.773576999577926,
+                "max_ms": 20.15349899920693
+              }
+            }
+          }
+        },
+        "prefix_expansion": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 8.476846236007987,
+            "median_ms": 8.05000399986966,
+            "p95_ms": 13.472344699857768,
+            "p99_ms": 18.047229940020763,
+            "min_ms": 4.816809000658395,
+            "max_ms": 20.133185000304366,
+            "overhead_by_mean_percent": -7.036203535638378,
+            "overhead_by_median_percent": 0.4548292882475222
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 8.57643776002078,
+                "median_ms": 8.39790600048218,
+                "p95_ms": 11.347710650170484,
+                "p99_ms": 11.775937219881598,
+                "min_ms": 5.972217999442364,
+                "max_ms": 11.785747999965679
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 6.904251799987833,
+                "median_ms": 6.394993999947474,
+                "p95_ms": 9.798635600282065,
+                "p99_ms": 11.595224009943193,
+                "min_ms": 5.149213000549935,
+                "max_ms": 12.201476999507577
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 6.940537460013729,
+                "median_ms": 7.063360000302055,
+                "p95_ms": 8.490556849983475,
+                "p99_ms": 9.65668788056064,
+                "min_ms": 4.816809000658395,
+                "max_ms": 9.970282000722364
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 8.279015420066571,
+                "median_ms": 8.565657500184898,
+                "p95_ms": 10.086790500008647,
+                "p99_ms": 10.395318249666161,
+                "min_ms": 5.601087000286498,
+                "max_ms": 10.478801999852294
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 11.683988739951019,
+                "median_ms": 10.326954999982263,
+                "p95_ms": 18.07102170005237,
+                "p99_ms": 19.47038454046378,
+                "min_ms": 6.6239919997315155,
+                "max_ms": 20.133185000304366
+              }
+            }
+          }
+        },
+        "conservative_variants": {
+          "aggregate": {
+            "sample_count": 250,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 7.85940083999958,
+            "median_ms": 7.564591000118526,
+            "p95_ms": 10.828528700312738,
+            "p99_ms": 14.123158219745154,
+            "min_ms": 4.442187000677222,
+            "max_ms": 16.640230000120937,
+            "overhead_by_mean_percent": -13.807597816515905,
+            "overhead_by_median_percent": -5.602568947217428
+          },
+          "per_query": {
+            "exact_phrase": {
+              "query": "\"connection pooling\"",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 7.189755280032841,
+                "median_ms": 7.17163850003999,
+                "p95_ms": 8.89573314975678,
+                "p99_ms": 9.004276030300389,
+                "min_ms": 5.638989000544825,
+                "max_ms": 9.09607900030096
+              }
+            },
+            "multi_term": {
+              "query": "python virtual environment",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 7.143589799925394,
+                "median_ms": 7.115579499441083,
+                "p95_ms": 8.620101299720773,
+                "p99_ms": 9.61950786032503,
+                "min_ms": 4.7141360000750865,
+                "max_ms": 9.783210000023246
+              }
+            },
+            "content_heavy": {
+              "query": "configure pgbouncer reuse database sessions efficiently",
+              "limit": 5,
+              "result_count": 5,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 6.8742762400142965,
+                "median_ms": 6.781303500247304,
+                "p95_ms": 8.953790300211038,
+                "p99_ms": 11.133403170151718,
+                "min_ms": 4.442187000677222,
+                "max_ms": 12.288611000258243
+              }
+            },
+            "broad_limit_1": {
+              "query": "database",
+              "limit": 1,
+              "result_count": 1,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 7.919690660037304,
+                "median_ms": 8.22474950018659,
+                "p95_ms": 9.525805650309849,
+                "p99_ms": 10.198104950195555,
+                "min_ms": 5.072035999546642,
+                "max_ms": 10.637363000569167
+              }
+            },
+            "broad_limit_50": {
+              "query": "database",
+              "limit": 50,
+              "result_count": 50,
+              "latency": {
+                "sample_count": 50,
+                "error_count": 0,
+                "error_rate": 0.0,
+                "mean_ms": 10.169692219988065,
+                "median_ms": 9.804577000068093,
+                "p95_ms": 14.173775099743576,
+                "p99_ms": 15.909444979961332,
+                "min_ms": 6.709121999847412,
+                "max_ms": 16.640230000120937
+              }
+            }
+          }
+        }
+      },
+      "concurrency": {
+        "simultaneous_readers": {
+          "threads": 4,
+          "operations_per_thread": 10,
+          "total_operations": 40,
+          "elapsed_seconds": 0.2718977550002819,
+          "throughput_ops_per_second": 147.11412383658163,
+          "latency": {
+            "sample_count": 40,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 25.312734449994423,
+            "median_ms": 20.80967399979272,
+            "p95_ms": 51.51243784930557,
+            "p99_ms": 57.0364562800205,
+            "min_ms": 8.711159999620577,
+            "max_ms": 59.31735100057267
+          },
+          "errors": [],
+          "total_rows_returned": 528
+        },
+        "mixed_readers_writers": {
+          "reader_threads": 2,
+          "writer_threads": 2,
+          "reader_operations": 20,
+          "writer_operations": 10,
+          "total_operations": 30,
+          "elapsed_seconds": 0.1613204160003079,
+          "throughput_ops_per_second": 185.96530274223161,
+          "reader_latency": {
+            "sample_count": 20,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 15.271645699931469,
+            "median_ms": 15.020500499758782,
+            "p95_ms": 27.48959885002478,
+            "p99_ms": 27.785601369851065,
+            "min_ms": 5.7501529990986455,
+            "max_ms": 27.859601999807637
+          },
+          "writer_latency": {
+            "sample_count": 10,
+            "error_count": 0,
+            "error_rate": 0.0,
+            "mean_ms": 11.638334400049644,
+            "median_ms": 11.08899949986153,
+            "p95_ms": 20.124685199516527,
+            "p99_ms": 23.084073839381745,
+            "min_ms": 2.807552000376745,
+            "max_ms": 23.823920999348047
+          },
+          "error_count": 0,
+          "error_rate": 0.0,
+          "errors": []
+        },
+        "short_lock_wait": {
+          "lock_hold_seconds": 0.2,
+          "writer_elapsed_seconds": 0.2359263230000579,
+          "error": null,
+          "succeeded": true
+        },
+        "busy_timeout_test": null
+      },
+      "storage": {
+        "before_checkpoint": {
+          "database_size_bytes": 6164480,
+          "wal_size_bytes": 0,
+          "shm_size_bytes": 0
+        },
+        "checkpoint_seconds": 0.0008614839998699608,
+        "checkpoint_result": {
+          "success": true,
+          "database": "/tmp/agent-memory-bench-10000-y_7nh5e0/data/memory.db",
+          "mode": "TRUNCATE",
+          "busy": 0,
+          "log_frames": 0,
+          "checkpointed_frames": 0
+        },
+        "database_size_bytes": 6164480,
+        "wal_size_bytes": 0,
+        "shm_size_bytes": 0,
+        "fts_index_bytes": 1925120,
+        "total_pages_bytes": 6160384,
+        "text_payload_bytes": 2982785,
+        "fts_index_percent_of_database": 31.22923588039867,
+        "counts_after_concurrency": {
+          "memories": 10011,
+          "active": 9011,
+          "supersessions": 1000
+        }
+      },
+      "backup_restore": {
+        "repetitions": 3,
+        "backup_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 209.87746133293209,
+          "median_ms": 210.36845699927653,
+          "p95_ms": 227.75584139953935,
+          "p99_ms": 229.3013866795627,
+          "min_ms": 189.5761539999512,
+          "max_ms": 229.68777299956855
+        },
+        "verify_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 73.6376616666045,
+          "median_ms": 71.72771099976671,
+          "p95_ms": 78.16034940051395,
+          "p99_ms": 78.73213948058037,
+          "min_ms": 70.3101869994498,
+          "max_ms": 78.87508700059698
+        },
+        "restore_duration": {
+          "sample_count": 3,
+          "error_count": 0,
+          "error_rate": 0.0,
+          "mean_ms": 359.808513666394,
+          "median_ms": 362.49220599984255,
+          "p95_ms": 407.5683253000534,
+          "p99_ms": 411.57509146007214,
+          "min_ms": 304.3565519992626,
+          "max_ms": 412.57678300007683
+        },
+        "backup_size_bytes": 6164480,
+        "backup_size_median_bytes": 6164480,
+        "details": [
+          {
+            "backup_bytes": 6164480,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 10011,
+            "restored_memory_count": 10011,
+            "restored_fts_search_match_count": 1510
+          },
+          {
+            "backup_bytes": 6164480,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 10011,
+            "restored_memory_count": 10011,
+            "restored_fts_search_match_count": 1510
+          },
+          {
+            "backup_bytes": 6164480,
+            "backup_permissions": "0o600",
+            "backup_directory_permissions": "0o700",
+            "backup_memory_count": 10011,
+            "restored_memory_count": 10011,
+            "restored_fts_search_match_count": 1510
+          }
+        ]
+      }
+    }
+  ]
+}
